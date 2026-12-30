@@ -92,6 +92,40 @@ Example `mcp.json` using Bearer authentication:
 | `youtube-comments-intent-mcp` | `apify-actor-start`: `$0.001` | `comment-extracted`: `$0.0003` |
 | `enterprise-ats-jobs-salary-mcp` | `apify-actor-start`: `$0.002` | `job-extracted`: `$0.0009` |
 
+## Ready-to-Run Store Templates (20 Pre-Configured Tasks)
+
+One-click public templates on Apify Store, pre-configured for common B2B workflows:
+
+### AutoScout24 Europe Arbitrage & Dealer Leads
+- [Porsche SuperDeals Germany Price Arbitrage](https://apify.com/veniron/autoscout24-eu-arbitrage-mcp/tasks/porsche-superdeals-germany-arbitrage)
+- [German Car Dealer WhatsApp & Phone Leads](https://apify.com/veniron/autoscout24-eu-arbitrage-mcp/tasks/german-car-dealer-whatsapp-leads)
+- [Used Tesla & EV Price Tracker Europe](https://apify.com/veniron/autoscout24-eu-arbitrage-mcp/tasks/tesla-ev-europe-price-tracker)
+- [Mercedes, BMW & Audi EU Import SuperDeals](https://apify.com/veniron/autoscout24-eu-arbitrage-mcp/tasks/mercedes-bmw-audi-import-deals-eu)
+
+### TikTok, YouTube & Reels Transcript & Hook API
+- [TikTok Viral 3-Second Hook & Script Analyzer](https://apify.com/veniron/social-video-transcript-gpu-mcp/tasks/tiktok-viral-3-second-hook-analyzer)
+- [YouTube Shorts Transcript & WPM Pacing API](https://apify.com/veniron/social-video-transcript-gpu-mcp/tasks/youtube-shorts-transcript-pacing-extractor)
+- [Instagram Reels Script & Hook Extractor](https://apify.com/veniron/social-video-transcript-gpu-mcp/tasks/instagram-reels-script-caption-scraper)
+- [Spanish TikTok & YouTube Transcript & Hook](https://apify.com/veniron/social-video-transcript-gpu-mcp/tasks/spanish-tiktok-youtube-transcript-ai)
+
+### App Store & Google Play Reviews & QA Bug Radar
+- [Google Play 1-2 Star Crash & Billing Bug Monitor](https://apify.com/veniron/app-reviews-bug-radar-mcp/tasks/google-play-crash-billing-bug-monitor)
+- [iOS App Store Release Regression Radar](https://apify.com/veniron/app-reviews-bug-radar-mcp/tasks/ios-app-store-release-regression-radar)
+- [Competitor App Churn & Feature Request Miner](https://apify.com/veniron/app-reviews-bug-radar-mcp/tasks/competitor-app-churn-feature-requests)
+- [Fintech & SaaS Mobile App QA Review Audit](https://apify.com/veniron/app-reviews-bug-radar-mcp/tasks/fintech-mobile-app-qa-review-audit)
+
+### YouTube Comments, Buyer Intent & Leads
+- [YouTube SaaS Buyer Intent & Pricing Leads](https://apify.com/veniron/youtube-comments-intent-mcp/tasks/youtube-saas-buyer-intent-lead-miner)
+- [YouTube Competitor Pain Points & Alternatives](https://apify.com/veniron/youtube-comments-intent-mcp/tasks/youtube-competitor-alternative-finder)
+- [YouTube Audience Questions & FAQ Extractor](https://apify.com/veniron/youtube-comments-intent-mcp/tasks/youtube-audience-questions-faq-extractor)
+- [Fast YouTube Comments Scraper (No API Key)](https://apify.com/veniron/youtube-comments-intent-mcp/tasks/youtube-comments-scraper-no-api-key)
+
+### Workday, Greenhouse & Ashby Jobs & Salary API
+- [Greenhouse & Ashby AI Engineer Salary Tracker](https://apify.com/veniron/enterprise-ats-jobs-salary-mcp/tasks/greenhouse-ashby-ai-engineer-salaries)
+- [Remote Tech Jobs & Salary Bands ATS Scraper](https://apify.com/veniron/enterprise-ats-jobs-salary-mcp/tasks/remote-tech-jobs-salary-ats-scraper)
+- [Workday Jobs & B2B Tech Stack Hiring Signals](https://apify.com/veniron/enterprise-ats-jobs-salary-mcp/tasks/workday-enterprise-tech-stack-signals)
+- [B2B Sales & GTM Hiring Intent ATS Tracker](https://apify.com/veniron/enterprise-ats-jobs-salary-mcp/tasks/b2b-sdr-sales-hiring-intent-scraper)
+
 ## License
 
 MIT
