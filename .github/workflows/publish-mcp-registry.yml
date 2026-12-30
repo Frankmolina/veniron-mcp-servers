@@ -2,10 +2,16 @@ name: Publish MCP Servers to Official Registry
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - 'servers/**/server.json'
+      - '.github/workflows/publish-mcp-registry.yml'
 
 jobs:
   publish:
-    runs-on: ubuntu-latest
+    runs-on: macos-latest
     permissions:
       id-token: write
       contents: read
@@ -15,7 +21,7 @@ jobs:
 
       - name: Install mcp-publisher
         run: |
-          curl -sSL "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz" | tar -xz mcp-publisher
+          curl -sSL "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_darwin_arm64.tar.gz" | tar -xz mcp-publisher
           chmod +x mcp-publisher
 
       - name: Authenticate via GitHub OIDC
