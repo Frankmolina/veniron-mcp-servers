@@ -2,16 +2,10 @@ name: Publish MCP Servers to Official Registry
 
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - main
-    paths:
-      - 'servers/**/server.json'
-      - '.github/workflows/publish-mcp-registry.yml'
 
 jobs:
   publish:
-    runs-on: macos-latest
+    runs-on: self-hosted
     permissions:
       id-token: write
       contents: read
