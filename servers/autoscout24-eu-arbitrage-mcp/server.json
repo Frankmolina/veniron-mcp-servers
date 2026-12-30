@@ -1,0 +1,39 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Frankmolina/autoscout24-eu-arbitrage-mcp",
+  "title": "AutoScout24 Europe Car Valuation & Dealer Leads MCP",
+  "description": "Search AutoScout24 across 8 EU countries, isolate SuperDeal cars, and enrich dealer leads.",
+  "version": "1.0.0",
+  "websiteUrl": "https://apify.com/veniron/autoscout24-eu-arbitrage-mcp",
+  "repository": {
+    "url": "https://github.com/Frankmolina/veniron-mcp-servers",
+    "source": "github",
+    "subfolder": "servers/autoscout24-eu-arbitrage-mcp"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com/?tools=Veniron/autoscout24-eu-arbitrage-mcp"
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://veniron--autoscout24-eu-arbitrage-mcp.apify.actor/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Your Apify API token as Bearer token (console.apify.com/settings/integrations)",
+          "value": "Bearer {apify_token}",
+          "isRequired": true,
+          "isSecret": true,
+          "variables": {
+            "apify_token": {
+              "description": "Apify API token",
+              "isRequired": true,
+              "isSecret": true
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

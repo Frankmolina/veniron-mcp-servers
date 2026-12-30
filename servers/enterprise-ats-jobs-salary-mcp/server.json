@@ -1,0 +1,39 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Frankmolina/enterprise-ats-jobs-salary-mcp",
+  "title": "Workday, Greenhouse & Ashby Jobs & Salary Benchmark MCP",
+  "description": "Query Workday, Greenhouse, Ashby, Lever & SmartRecruiters jobs with salary bands and tech stacks.",
+  "version": "1.0.0",
+  "websiteUrl": "https://apify.com/veniron/enterprise-ats-jobs-salary-mcp",
+  "repository": {
+    "url": "https://github.com/Frankmolina/veniron-mcp-servers",
+    "source": "github",
+    "subfolder": "servers/enterprise-ats-jobs-salary-mcp"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com/?tools=Veniron/enterprise-ats-jobs-salary-mcp"
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://veniron--enterprise-ats-jobs-salary-mcp.apify.actor/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Your Apify API token as Bearer token (console.apify.com/settings/integrations)",
+          "value": "Bearer {apify_token}",
+          "isRequired": true,
+          "isSecret": true,
+          "variables": {
+            "apify_token": {
+              "description": "Apify API token",
+              "isRequired": true,
+              "isSecret": true
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

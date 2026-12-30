@@ -1,0 +1,39 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Frankmolina/app-reviews-bug-radar-mcp",
+  "title": "App Store & Google Play Reviews & QA Bug Radar MCP",
+  "description": "Extract iOS App Store & Google Play reviews with QA bug tagging and release regression alerts.",
+  "version": "1.0.0",
+  "websiteUrl": "https://apify.com/veniron/app-reviews-bug-radar-mcp",
+  "repository": {
+    "url": "https://github.com/Frankmolina/veniron-mcp-servers",
+    "source": "github",
+    "subfolder": "servers/app-reviews-bug-radar-mcp"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com/?tools=Veniron/app-reviews-bug-radar-mcp"
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://veniron--app-reviews-bug-radar-mcp.apify.actor/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Your Apify API token as Bearer token (console.apify.com/settings/integrations)",
+          "value": "Bearer {apify_token}",
+          "isRequired": true,
+          "isSecret": true,
+          "variables": {
+            "apify_token": {
+              "description": "Apify API token",
+              "isRequired": true,
+              "isSecret": true
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

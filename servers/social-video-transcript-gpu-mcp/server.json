@@ -1,0 +1,39 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Frankmolina/social-video-transcript-gpu-mcp",
+  "title": "TikTok, YouTube & Reels Transcript & Viral Hook MCP",
+  "description": "Extract timestamped TikTok, YouTube & Reels transcripts, 3-second hooks, and viral metrics.",
+  "version": "1.0.0",
+  "websiteUrl": "https://apify.com/veniron/social-video-transcript-gpu-mcp",
+  "repository": {
+    "url": "https://github.com/Frankmolina/veniron-mcp-servers",
+    "source": "github",
+    "subfolder": "servers/social-video-transcript-gpu-mcp"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com/?tools=Veniron/social-video-transcript-gpu-mcp"
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://veniron--social-video-transcript-gpu-mcp.apify.actor/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Your Apify API token as Bearer token (console.apify.com/settings/integrations)",
+          "value": "Bearer {apify_token}",
+          "isRequired": true,
+          "isSecret": true,
+          "variables": {
+            "apify_token": {
+              "description": "Apify API token",
+              "isRequired": true,
+              "isSecret": true
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

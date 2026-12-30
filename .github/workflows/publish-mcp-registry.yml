@@ -1,0 +1,33 @@
+name: Publish MCP Servers to Official Registry
+
+on:
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install mcp-publisher
+        run: |
+          curl -sSL "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz" | tar -xz mcp-publisher
+          chmod +x mcp-publisher
+
+      - name: Authenticate via GitHub OIDC
+        run: ./mcp-publisher login github-oidc
+
+      - name: Validate and publish all 5 servers
+        run: |
+          for dir in servers/*; do
+            echo "=== Processing ${dir} ==="
+            (
+              cd "${dir}"
+              ../../mcp-publisher validate
+              ../../mcp-publisher publish
+            )
+          done
