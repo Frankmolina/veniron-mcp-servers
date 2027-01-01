@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Veniron Remote MCP Servers &amp; B2B Automation APIs (Apify + Streamable HTTP)</title>
+  <meta name="description" content="Five hosted Streamable-HTTP Model Context Protocol (MCP) servers for AutoScout24 EU car arbitrage, TikTok &amp; YouTube transcripts, App Store &amp; Google Play bug radar, YouTube buyer intent, and Workday/Greenhouse/Ashby ATS jobs.">
+  <link rel="canonical" href="https://molinaqa.es/veniron-mcp-servers/">
+  <meta property="og:title" content="Veniron Remote MCP Servers &amp; B2B Data APIs">
+  <meta property="og:description" content="Connect 13 hosted Streamable-HTTP MCP tools to Claude, Cursor, VS Code, Windsurf, and n8n with 1-click Apify OAuth.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://molinaqa.es/veniron-mcp-servers/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Veniron Remote MCP Servers Suite",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Cloud / Web / MCP",
+    "url": "https://molinaqa.es/veniron-mcp-servers/",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD",
+      "description": "Pay-Per-Event usage pricing via Apify"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Veniron",
+      "url": "https://apify.com/veniron"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #121826;
+      --surface-2: #182235;
+      --border: #25324a;
+      --text: #e6edf7;
+      --muted: #9fb0c9;
+      --accent: #38bdf8;
+      --accent-2: #34d399;
+      --code-bg: #090d14;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top right, #162238 0%, var(--bg) 52%);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 36px 20px 72px; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header { margin-bottom: 36px; }
+    .pill {
+      display: inline-block;
+      padding: 4px 12px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 12px;
+      color: var(--accent-2);
+      background: rgba(52, 211, 153, 0.08);
+      margin-bottom: 12px;
+    }
+    h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 0 0 12px; line-height: 1.15; }
+    h2 { font-size: 1.35rem; margin: 40px 0 14px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    h3 { font-size: 1.05rem; margin: 0 0 8px; }
+    .lead { color: var(--muted); max-width: 780px; margin: 0 0 20px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+    }
+    .btn.primary { background: var(--accent); color: #06121f; border-color: var(--accent); }
+    .btn:hover { text-decoration: none; opacity: 0.92; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; }
+    .meta { font-size: 12px; color: var(--accent-2); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .links { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: auto; padding-top: 6px; font-size: 13px; }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      overflow-x: auto;
+      font-size: 12.5px;
+      color: #dbeafe;
+      margin: 10px 0;
+    }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .copy-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 12px; }
+    button.copy {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 10px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+    button.copy:hover { border-color: var(--accent); }
+    ul.compact { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 8px 16px; font-size: 14px; }
+    ul.compact li { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+    footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="pill">Official MCP Registry &bull; Streamable HTTP &bull; Apify Standby MULTI_TENANT</span>
+      <h1>Veniron Remote MCP Servers</h1>
+      <p class="lead">
+        Five lightweight pure-HTTP Model Context Protocol (MCP) servers hosting 13 production tools for EU vehicle arbitrage, short-form video hook &amp; transcript mining, mobile app QA bug monitoring, YouTube buyer-intent lead generation, and enterprise ATS job/salary intelligence.
+      </p>
+      <div class="cta-row">
+        <a class="btn primary" href="https://apify.com/veniron" target="_blank" rel="noopener">Browse on Apify Store</a>
+        <a class="btn" href="https://github.com/Frankmolina/veniron-mcp-servers" target="_blank" rel="noopener">GitHub Repository</a>
+        <a class="btn" href="https://registry.modelcontextprotocol.io/v0.1/servers?search=Frankmolina&amp;limit=10" target="_blank" rel="noopener">Official MCP Registry (5/5 Active)</a>
+      </div>
+    </header>
+
+    <section id="servers">
+      <h2>5 Hosted MCP Servers (Glama Verified Connectors)</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>AutoScout24 Europe Arbitrage &amp; Dealer Leads MCP</h3>
+          <p>Pure-HTTP extractor across DE, ES, IT, FR, NL, BE, AT &amp; LU. Isolates SuperDeal underpriced cars and enriches dealer WhatsApp, websites, phones, and ratings.</p>
+          <div class="meta">Tools: search_european_cars, get_car_dealer_and_valuation, find_underpriced_superdeals</div>
+          <div class="meta">Endpoint: https://mcp.apify.com/?tools=Veniron/autoscout24-eu-arbitrage-mcp</div>
+          <div class="links">
+            <a href="https://glama.ai/mcp/connectors/io.github.Frankmolina/autoscout24-eu-arbitrage-mcp" target="_blank" rel="noopener">
+              <img src="https://glama.ai/mcp/connectors/io.github.Frankmolina/autoscout24-eu-arbitrage-mcp/badges/score.svg" alt="AutoScout24 Europe Car Valuation &amp; Dealer Leads MCP on Glama" height="20">
+            </a>
+            <a href="https://apify.com/veniron/autoscout24-eu-arbitrage-mcp" target="_blank" rel="noopener">Apify Store</a>
+            <a href="https://glama.ai/mcp/connectors/io.github.Frankmolina/autoscout24-eu-arbitrage-mcp" target="_blank" rel="noopener">Inspect on Glama</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>TikTok, YouTube &amp; Reels Transcript &amp; Viral Hook MCP</h3>
+          <p>Two-tier transcript engine returning timestamps, opening 3.5-second spoken hooks, words-per-minute pacing, engagement metrics, and LLM-ready markdown summaries.</p>
+          <div class="meta">Tools: transcribe_social_video, analyze_video_hook_and_metrics</div>
+          <div class="meta">Endpoint: https://mcp.apify.com/?tools=Veniron/social-video-transcript-gpu-mcp</div>
+          <div class="links">
+            <a href="https://glama.ai/mcp/connectors/io.github.Frankmolina/social-video-transcript-gpu-mcp" target="_blank" rel="noopener">
+              <img src="https://glama.ai/mcp/connectors/io.github.Frankmolina/social-video-transcript-gpu-mcp/badges/score.svg" alt="TikTok, YouTube &amp; Reels Transcript &amp; Viral Hook MCP on Glama" height="20">
+            </a>
+            <a href="https://apify.com/veniron/social-video-transcript-gpu-mcp" target="_blank" rel="noopener">Apify Store</a>
+            <a href="https://glama.ai/mcp/connectors/io.github.Frankmolina/social-video-transcript-gpu-mcp" target="_blank" rel="noopener">Inspect on Glama</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>App Store &amp; Google Play Reviews &amp; QA Bug Radar MCP</h3>
+          <p>Unified iOS and Android review monitor with deterministic QA bug tags (crashes, billing, login, churn), developer reply tracking, and release rating regression alerts.</p>
+          <div class="meta">Tools: fetch_mobile_app_reviews, detect_release_bug_regressions, lookup_ios_app_metadata</div>
+          <div class="meta">Endpoint: https://mcp.apify.com/?tools=Veniron/app-reviews-bug-radar-mcp</div>
+          <div class="links">
+            <a href="https://glama.ai/mcp/connectors/io.github.Frankmolina/app-reviews-bug-radar-mcp" target="_blank" rel="noopener">
+              <img src="https://glama.ai/mcp/connectors/io.github.Frankmolina/app-reviews-bug-radar-mcp/badges/score.svg" alt="App Store &amp; Google Play Reviews &amp; QA Bug Radar MCP on Glama" height="20">
+            </a>
+            <a href="https://apify.com/veniron/app-reviews-bug-radar-mcp" target="_blank" rel="noopener">Apify Store</a>
+            <a href="https://glama.ai/mcp/connectors/io.github.Frankmolina/app-reviews-bug-radar-mcp" target="_blank" rel="noopener">Inspect on Glama</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>YouTube Comments, Buyer Intent &amp; Lead Signals MCP</h3>
+          <p>API-key-free YouTube comments extractor with exact numeric like/reply counts and multilingual buyer-intent tagging (EN, ES, DE, FR, PT) for pricing and alternative requests.</p>
+          <div class="meta">Tools: extract_youtube_comments, mine_youtube_buyer_intent_and_questions</div>
+          <div class="meta">Endpoint: https://mcp.apify.com/?tools=Veniron/youtube-comments-intent-mcp</div>
+          <div class="links">
+            <a href="https://glama.ai/mcp/connectors/io.github.Frankmolina/youtube-comments-intent-mcp" target="_blank" rel="noopener">
+              <img src="https://glama.ai/mcp/connectors/io.github.Frankmolina/youtube-comments-intent-mcp/badges/score.svg" alt="YouTube Comments, Buyer Intent &amp; Lead Signals MCP on Glama" height="20">
+            </a>
+            <a href="https://apify.com/veniron/youtube-comments-intent-mcp" target="_blank" rel="noopener">Apify Store</a>
+            <a href="https://glama.ai/mcp/connectors/io.github.Frankmolina/youtube-comments-intent-mcp" target="_blank" rel="noopener">Inspect on Glama</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Workday, Greenhouse &amp; Ashby Jobs &amp; Salary API MCP</h3>
+          <p>5-in-1 public ATS connector (Workday, Greenhouse, Ashby, SmartRecruiters, Lever) returning normalized annual salary bands and 50 B2B cloud/AI/QA tech-stack hiring signals.</p>
+          <div class="meta">Tools: fetch_company_ats_jobs, scan_hiring_tech_stack_signals, benchmark_ats_role_salaries</div>
+          <div class="meta">Endpoint: https://mcp.apify.com/?tools=Veniron/enterprise-ats-jobs-salary-mcp</div>
+          <div class="links">
+            <a href="https://glama.ai/mcp/connectors/io.github.Frankmolina/enterprise-ats-jobs-salary-mcp" target="_blank" rel="noopener">
+              <img src="https://glama.ai/mcp/connectors/io.github.Frankmolina/enterprise-ats-jobs-salary-mcp/badges/score.svg" alt="Workday, Greenhouse &amp; Ashby Jobs &amp; Salary Benchmark MCP on Glama" height="20">
+            </a>
+            <a href="https://apify.com/veniron/enterprise-ats-jobs-salary-mcp" target="_blank" rel="noopener">Apify Store</a>
+            <a href="https://glama.ai/mcp/connectors/io.github.Frankmolina/enterprise-ats-jobs-salary-mcp" target="_blank" rel="noopener">Inspect on Glama</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="connect">
+      <h2>1-Click Connect (Claude, Cursor, VS Code &amp; Windsurf)</h2>
+      <div class="copy-bar">
+        <strong>Claude Code (All 5 Servers via Apify OAuth)</strong>
+        <button class="copy" onclick="copyCode('cmd-claude', this)">Copy</button>
+      </div>
+      <pre id="cmd-claude">claude mcp add --transport http veniron-mcp \
+  "https://mcp.apify.com/?tools=Veniron/autoscout24-eu-arbitrage-mcp,Veniron/social-video-transcript-gpu-mcp,Veniron/app-reviews-bug-radar-mcp,Veniron/youtube-comments-intent-mcp,Veniron/enterprise-ats-jobs-salary-mcp"</pre>
+
+      <div class="copy-bar">
+        <strong>Cursor / VS Code / Windsurf (<code>mcp.json</code>)</strong>
+        <button class="copy" onclick="copyCode('cmd-json', this)">Copy</button>
+      </div>
+      <pre id="cmd-json">{
+  "mcpServers": {
+    "veniron-suite": {
+      "url": "https://mcp.apify.com/?tools=Veniron/autoscout24-eu-arbitrage-mcp,Veniron/social-video-transcript-gpu-mcp,Veniron/app-reviews-bug-radar-mcp,Veniron/youtube-comments-intent-mcp,Veniron/enterprise-ats-jobs-salary-mcp"
+    }
+  }
+}</pre>
+    </section>
+
+    <section id="n8n">
+      <h2>Ready-to-Import n8n Workflow Templates (JSON)</h2>
+      <p class="lead">Download any JSON file below and import directly into n8n (<strong>Workflows &rarr; Import from File</strong>). Set <code>APIFY_TOKEN</code> in your n8n environment variables.</p>
+      <ul class="compact">
+        <li><a href="https://raw.githubusercontent.com/Frankmolina/veniron-mcp-servers/main/n8n-templates/autoscout24-superdeals-alerts.json" target="_blank" rel="noopener">AutoScout24 EU SuperDeals Daily Alert (.json)</a></li>
+        <li><a href="https://raw.githubusercontent.com/Frankmolina/veniron-mcp-servers/main/n8n-templates/social-video-viral-hook-tracker.json" target="_blank" rel="noopener">TikTok &amp; YouTube Shorts 3-Second Hook Tracker (.json)</a></li>
+        <li><a href="https://raw.githubusercontent.com/Frankmolina/veniron-mcp-servers/main/n8n-templates/mobile-app-release-bug-radar.json" target="_blank" rel="noopener">iOS &amp; Google Play 1-2 Star Bug Radar (.json)</a></li>
+        <li><a href="https://raw.githubusercontent.com/Frankmolina/veniron-mcp-servers/main/n8n-templates/youtube-buyer-intent-lead-pipeline.json" target="_blank" rel="noopener">YouTube Buyer Intent &amp; Pricing Leads CRM Pipeline (.json)</a></li>
+        <li><a href="https://raw.githubusercontent.com/Frankmolina/veniron-mcp-servers/main/n8n-templates/enterprise-ats-hiring-signals.json" target="_blank" rel="noopener">Workday, Greenhouse &amp; Ashby Hiring Signals (.json)</a></li>
+      </ul>
+    </section>
+
+    <section id="tasks">
+      <h2>20 Pre-Configured Store Templates (1-Click Public Tasks)</h2>
+      <ul class="compact">
+        <li><a href="https://apify.com/veniron/autoscout24-eu-arbitrage-mcp/tasks/porsche-superdeals-germany-arbitrage" target="_blank" rel="noopener">Porsche SuperDeals Germany Price Arbitrage</a></li>
+        <li><a href="https://apify.com/veniron/autoscout24-eu-arbitrage-mcp/tasks/german-car-dealer-whatsapp-leads" target="_blank" rel="noopener">German Car Dealer WhatsApp &amp; Phone Leads</a></li>
+        <li><a href="https://apify.com/veniron/autoscout24-eu-arbitrage-mcp/tasks/tesla-ev-europe-price-tracker" target="_blank" rel="noopener">Used Tesla &amp; EV Price Tracker Europe</a></li>
+        <li><a href="https://apify.com/veniron/autoscout24-eu-arbitrage-mcp/tasks/mercedes-bmw-audi-import-deals-eu" target="_blank" rel="noopener">Mercedes, BMW &amp; Audi EU Import SuperDeals</a></li>
+        <li><a href="https://apify.com/veniron/social-video-transcript-gpu-mcp/tasks/tiktok-viral-3-second-hook-analyzer" target="_blank" rel="noopener">TikTok Viral 3-Second Hook &amp; Script Analyzer</a></li>
+        <li><a href="https://apify.com/veniron/social-video-transcript-gpu-mcp/tasks/youtube-shorts-transcript-pacing-extractor" target="_blank" rel="noopener">YouTube Shorts Transcript &amp; WPM Pacing API</a></li>
+        <li><a href="https://apify.com/veniron/social-video-transcript-gpu-mcp/tasks/instagram-reels-script-caption-scraper" target="_blank" rel="noopener">Instagram Reels Script &amp; Hook Extractor</a></li>
+        <li><a href="https://apify.com/veniron/social-video-transcript-gpu-mcp/tasks/spanish-tiktok-youtube-transcript-ai" target="_blank" rel="noopener">Spanish TikTok &amp; YouTube Transcript &amp; Hook</a></li>
+        <li><a href="https://apify.com/veniron/app-reviews-bug-radar-mcp/tasks/google-play-crash-billing-bug-monitor" target="_blank" rel="noopener">Google Play 1-2 Star Crash &amp; Billing Bug Monitor</a></li>
+        <li><a href="https://apify.com/veniron/app-reviews-bug-radar-mcp/tasks/ios-app-store-release-regression-radar" target="_blank" rel="noopener">iOS App Store Release Regression Radar</a></li>
+        <li><a href="https://apify.com/veniron/app-reviews-bug-radar-mcp/tasks/competitor-app-churn-feature-requests" target="_blank" rel="noopener">Competitor App Churn &amp; Feature Request Miner</a></li>
+        <li><a href="https://apify.com/veniron/app-reviews-bug-radar-mcp/tasks/fintech-mobile-app-qa-review-audit" target="_blank" rel="noopener">Fintech &amp; SaaS Mobile App QA Review Audit</a></li>
+        <li><a href="https://apify.com/veniron/youtube-comments-intent-mcp/tasks/youtube-saas-buyer-intent-lead-miner" target="_blank" rel="noopener">YouTube SaaS Buyer Intent &amp; Pricing Leads</a></li>
+        <li><a href="https://apify.com/veniron/youtube-comments-intent-mcp/tasks/youtube-competitor-alternative-finder" target="_blank" rel="noopener">YouTube Competitor Pain Points &amp; Alternatives</a></li>
+        <li><a href="https://apify.com/veniron/youtube-comments-intent-mcp/tasks/youtube-audience-questions-faq-extractor" target="_blank" rel="noopener">YouTube Audience Questions &amp; FAQ Extractor</a></li>
+        <li><a href="https://apify.com/veniron/youtube-comments-intent-mcp/tasks/youtube-comments-scraper-no-api-key" target="_blank" rel="noopener">Fast YouTube Comments Scraper (No API Key)</a></li>
+        <li><a href="https://apify.com/veniron/enterprise-ats-jobs-salary-mcp/tasks/greenhouse-ashby-ai-engineer-salaries" target="_blank" rel="noopener">Greenhouse &amp; Ashby AI Engineer Salary Tracker</a></li>
+        <li><a href="https://apify.com/veniron/enterprise-ats-jobs-salary-mcp/tasks/remote-tech-jobs-salary-ats-scraper" target="_blank" rel="noopener">Remote Tech Jobs &amp; Salary Bands ATS Scraper</a></li>
+        <li><a href="https://apify.com/veniron/enterprise-ats-jobs-salary-mcp/tasks/workday-enterprise-tech-stack-signals" target="_blank" rel="noopener">Workday Jobs &amp; B2B Tech Stack Hiring Signals</a></li>
+        <li><a href="https://apify.com/veniron/enterprise-ats-jobs-salary-mcp/tasks/b2b-sdr-sales-hiring-intent-scraper" target="_blank" rel="noopener">B2B Sales &amp; GTM Hiring Intent ATS Tracker</a></li>
+      </ul>
+    </section>
+
+    <footer>
+      Maintained by <strong>Veniron</strong> &bull;
+      <a href="https://apify.com/veniron" target="_blank" rel="noopener">Apify Store</a> &bull;
+      <a href="https://github.com/Frankmolina/veniron-mcp-servers" target="_blank" rel="noopener">GitHub</a> &bull;
+      <a href="https://glama.ai/mcp/connectors" target="_blank" rel="noopener">Glama MCP Connectors</a>
+    </footer>
+  </div>
+  <script>
+    function copyCode(id, btn) {
+      const text = document.getElementById(id).textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        const prev = btn.textContent;
+        btn.textContent = 'Copied';
+        setTimeout(() => { btn.textContent = prev; }, 1600);
+      });
+    }
+  </script>
+</body>
+</html>

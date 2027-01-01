@@ -1,0 +1,64 @@
+{
+  "name": "YouTube Comments Buyer Intent & Pricing Leads Pipeline (Veniron)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [{ "field": "hours", "hoursInterval": 24 }]
+        }
+      },
+      "id": "daily-trigger",
+      "name": "Daily Lead Scan",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/Veniron~youtube-comments-intent-mcp/run-sync-get-dataset-items",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{$env.APIFY_TOKEN}}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"videoUrls\": [\"https://www.youtube.com/watch?v=jNQXAC9IVRw\"],\n  \"maxCommentsPerVideo\": 100,\n  \"sortBy\": \"newest\",\n  \"onlyBuyerIntent\": true\n}",
+        "options": { "timeout": 120000 }
+      },
+      "id": "apify-yt-intent",
+      "name": "Mine YouTube Buyer Intent",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [520, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{$env.CRM_WEBHOOK_URL}}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"author\": $json.author,\n  \"videoUrl\": $json.videoUrl,\n  \"intentTags\": $json.intentTags,\n  \"likes\": $json.likeCount,\n  \"comment\": $json.text,\n  \"mentionedUrls\": $json.mentionedUrls\n}"
+      },
+      "id": "send-crm",
+      "name": "Push Intent Lead to CRM Webhook",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [800, 300]
+    }
+  ],
+  "connections": {
+    "Daily Lead Scan": {
+      "main": [[{ "node": "Mine YouTube Buyer Intent", "type": "main", "index": 0 }]]
+    },
+    "Mine YouTube Buyer Intent": {
+      "main": [[{ "node": "Push Intent Lead to CRM Webhook", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": { "executionOrder": "v1" }
+}

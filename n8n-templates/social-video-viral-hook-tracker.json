@@ -1,0 +1,60 @@
+{
+  "name": "TikTok & YouTube Shorts 3-Second Hook & Transcript Analyzer (Veniron)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-trigger",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/Veniron~social-video-transcript-gpu-mcp/run-sync-get-dataset-items",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{$env.APIFY_TOKEN}}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"urls\": [\n    \"https://www.tiktok.com/@tiktok/video/7106594312292453675\",\n    \"https://www.youtube.com/watch?v=jNQXAC9IVRw\"\n  ],\n  \"preferredLanguage\": \"en\",\n  \"enableGpuWhisperFallback\": false\n}",
+        "options": { "timeout": 120000 }
+      },
+      "id": "apify-video-transcript",
+      "name": "Extract Transcripts & 3s Hooks",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [520, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{$env.CONTENT_WEBHOOK_URL}}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"platform\": $json.platform,\n  \"author\": $json.author,\n  \"views\": $json.playCount,\n  \"engagementRate\": $json.engagementRate,\n  \"wordsPerMinute\": $json.wordsPerMinute,\n  \"first3SecondsHook\": $json.first3SecondsHook,\n  \"markdownSummary\": $json.markdownSummary\n}"
+      },
+      "id": "send-to-content-db",
+      "name": "Forward Hook Summary to Webhook",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [800, 300]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [[{ "node": "Extract Transcripts & 3s Hooks", "type": "main", "index": 0 }]]
+    },
+    "Extract Transcripts & 3s Hooks": {
+      "main": [[{ "node": "Forward Hook Summary to Webhook", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": { "executionOrder": "v1" }
+}

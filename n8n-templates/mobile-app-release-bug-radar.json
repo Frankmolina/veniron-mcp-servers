@@ -1,0 +1,84 @@
+{
+  "name": "iOS & Google Play 1-2 Star Crash & Billing Bug Monitor (Veniron)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [{ "field": "hours", "hoursInterval": 24 }]
+        }
+      },
+      "id": "daily-trigger",
+      "name": "Daily QA Check",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/Veniron~app-reviews-bug-radar-mcp/run-sync-get-dataset-items",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{$env.APIFY_TOKEN}}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"targets\": [\"com.spotify.music\", \"284882215\"],\n  \"country\": \"us\",\n  \"language\": \"en\",\n  \"sortBy\": \"newest\",\n  \"maxRating\": 2,\n  \"maxReviewsPerApp\": 40,\n  \"includeMetadata\": true\n}",
+        "options": { "timeout": 120000 }
+      },
+      "id": "apify-app-reviews",
+      "name": "Fetch Critical App Reviews",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [500, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ $json.unansweredCritical }}",
+              "value2": true
+            }
+          ]
+        }
+      },
+      "id": "filter-unanswered",
+      "name": "Unanswered Critical Bugs Only",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [760, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{$env.QA_SLACK_WEBHOOK_URL}}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"text\": \"[\" + $json.store + \"] \" + $json.appId + \" v\" + ($json.appVersion || \"?\") + \" | \" + $json.rating + \"* | tags: \" + ($json.bugTags || []).join(\", \") + \" | \" + $json.text\n}"
+      },
+      "id": "qa-alert",
+      "name": "Alert QA Team",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1020, 240]
+    }
+  ],
+  "connections": {
+    "Daily QA Check": {
+      "main": [[{ "node": "Fetch Critical App Reviews", "type": "main", "index": 0 }]]
+    },
+    "Fetch Critical App Reviews": {
+      "main": [[{ "node": "Unanswered Critical Bugs Only", "type": "main", "index": 0 }]]
+    },
+    "Unanswered Critical Bugs Only": {
+      "main": [[{ "node": "Alert QA Team", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": { "executionOrder": "v1" }
+}

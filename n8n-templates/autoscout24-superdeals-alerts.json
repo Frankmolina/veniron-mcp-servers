@@ -1,0 +1,84 @@
+{
+  "name": "AutoScout24 EU SuperDeals Daily Arbitrage Alert (Veniron)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [{ "field": "hours", "hoursInterval": 12 }]
+        }
+      },
+      "id": "trigger-schedule",
+      "name": "Every 12 Hours",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/Veniron~autoscout24-eu-arbitrage-mcp/run-sync-get-dataset-items",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{$env.APIFY_TOKEN}}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"make\": \"porsche\",\n  \"countries\": [\"D\", \"NL\", \"B\"],\n  \"onlySuperDeals\": true,\n  \"includeFullDetails\": true,\n  \"maxItems\": 20\n}",
+        "options": { "timeout": 120000 }
+      },
+      "id": "apify-autoscout24",
+      "name": "Fetch AutoScout24 SuperDeals",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [500, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ $json.isSuperDeal }}",
+              "value2": true
+            }
+          ]
+        }
+      },
+      "id": "filter-superdeal",
+      "name": "Only Verified SuperDeals",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [760, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{$env.ALERT_WEBHOOK_URL}}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"text\": \"SuperDeal: \" + $json.title + \" | \" + $json.priceFormatted + \" | \" + $json.countryCode + \" \" + $json.city + \" | WhatsApp: \" + ($json.whatsappNumber || \"N/A\") + \" | \" + $json.url\n}"
+      },
+      "id": "notify-webhook",
+      "name": "Send Deal Alert Webhook",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1020, 240]
+    }
+  ],
+  "connections": {
+    "Every 12 Hours": {
+      "main": [[{ "node": "Fetch AutoScout24 SuperDeals", "type": "main", "index": 0 }]]
+    },
+    "Fetch AutoScout24 SuperDeals": {
+      "main": [[{ "node": "Only Verified SuperDeals", "type": "main", "index": 0 }]]
+    },
+    "Only Verified SuperDeals": {
+      "main": [[{ "node": "Send Deal Alert Webhook", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": { "executionOrder": "v1" }
+}

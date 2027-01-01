@@ -2,7 +2,13 @@
 
 Five production remote **Model Context Protocol (MCP)** servers for B2B intelligence, arbitrage, QA regression monitoring, buyer-intent mining, and recruiting data. No local runtime, no installs, no headless browsers on your machine. Connect over Streamable HTTP with 1-click Apify OAuth or your own Apify Bearer token.
 
-**Store profile:** [apify.com/veniron](https://apify.com/veniron)
+**Store profile:** [apify.com/veniron](https://apify.com/veniron) | **Interactive Website:** [molinaqa.es/veniron-mcp-servers](https://molinaqa.es/veniron-mcp-servers/)
+
+[![AutoScout24 MCP connector](https://glama.ai/mcp/connectors/io.github.Frankmolina/autoscout24-eu-arbitrage-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.Frankmolina/autoscout24-eu-arbitrage-mcp)
+[![Social Video Transcript MCP connector](https://glama.ai/mcp/connectors/io.github.Frankmolina/social-video-transcript-gpu-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.Frankmolina/social-video-transcript-gpu-mcp)
+[![App Reviews Bug Radar MCP connector](https://glama.ai/mcp/connectors/io.github.Frankmolina/app-reviews-bug-radar-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.Frankmolina/app-reviews-bug-radar-mcp)
+[![YouTube Comments Intent MCP connector](https://glama.ai/mcp/connectors/io.github.Frankmolina/youtube-comments-intent-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.Frankmolina/youtube-comments-intent-mcp)
+[![Enterprise ATS Jobs MCP connector](https://glama.ai/mcp/connectors/io.github.Frankmolina/enterprise-ats-jobs-salary-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.Frankmolina/enterprise-ats-jobs-salary-mcp)
 
 > **Note:** This repository contains configuration manifests (`server.json`), client setup snippets, and documentation for the hosted remote MCP endpoints. Scraper runtime infrastructure runs on Apify Cloud (`MULTI_TENANT` Standby).
 
@@ -125,6 +131,16 @@ One-click public templates on Apify Store, pre-configured for common B2B workflo
 - [Remote Tech Jobs & Salary Bands ATS Scraper](https://apify.com/veniron/enterprise-ats-jobs-salary-mcp/tasks/remote-tech-jobs-salary-ats-scraper)
 - [Workday Jobs & B2B Tech Stack Hiring Signals](https://apify.com/veniron/enterprise-ats-jobs-salary-mcp/tasks/workday-enterprise-tech-stack-signals)
 - [B2B Sales & GTM Hiring Intent ATS Tracker](https://apify.com/veniron/enterprise-ats-jobs-salary-mcp/tasks/b2b-sdr-sales-hiring-intent-scraper)
+
+## Ready-to-Import n8n Workflow Templates
+
+Download and import directly into n8n (**Workflows -> Import from File**) with `APIFY_TOKEN` configured as an environment variable:
+
+- [AutoScout24 EU SuperDeals Daily Arbitrage Alert](./n8n-templates/autoscout24-superdeals-alerts.json)
+- [TikTok & YouTube Shorts 3-Second Hook & Transcript Analyzer](./n8n-templates/social-video-viral-hook-tracker.json)
+- [iOS & Google Play 1-2 Star Crash & Billing Bug Monitor](./n8n-templates/mobile-app-release-bug-radar.json)
+- [YouTube Comments Buyer Intent & Pricing Leads Pipeline](./n8n-templates/youtube-buyer-intent-lead-pipeline.json)
+- [Workday, Greenhouse & Ashby Tech-Stack Hiring Signals](./n8n-templates/enterprise-ats-hiring-signals.json)
 
 ## License
 

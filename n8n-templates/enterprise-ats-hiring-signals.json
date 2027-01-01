@@ -1,0 +1,64 @@
+{
+  "name": "Workday, Greenhouse & Ashby Tech-Stack Hiring Signals (Veniron)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [{ "field": "weeks", "weeksInterval": 1 }]
+        }
+      },
+      "id": "weekly-trigger",
+      "name": "Weekly ATS Scan",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/Veniron~enterprise-ats-jobs-salary-mcp/run-sync-get-dataset-items",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{$env.APIFY_TOKEN}}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"targets\": [\n    \"https://jobs.ashbyhq.com/linear\",\n    \"https://boards.greenhouse.io/stripe\",\n    \"https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite\"\n  ],\n  \"keywordFilter\": \"engineer\",\n  \"includeWorkdayDescriptions\": true,\n  \"maxJobsPerTarget\": 25\n}",
+        "options": { "timeout": 120000 }
+      },
+      "id": "apify-ats",
+      "name": "Fetch ATS Jobs & Salaries",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [520, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{$env.SDR_WEBHOOK_URL}}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"platform\": $json.platform,\n  \"company\": $json.company,\n  \"title\": $json.title,\n  \"salaryMinAnnual\": $json.salaryMinAnnual,\n  \"salaryMaxAnnual\": $json.salaryMaxAnnual,\n  \"salaryCurrency\": $json.salaryCurrency,\n  \"detectedTechStack\": $json.detectedTechStack,\n  \"url\": $json.url\n}"
+      },
+      "id": "send-sdr",
+      "name": "Send Hiring Signal to SDR Webhook",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [800, 300]
+    }
+  ],
+  "connections": {
+    "Weekly ATS Scan": {
+      "main": [[{ "node": "Fetch ATS Jobs & Salaries", "type": "main", "index": 0 }]]
+    },
+    "Fetch ATS Jobs & Salaries": {
+      "main": [[{ "node": "Send Hiring Signal to SDR Webhook", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": { "executionOrder": "v1" }
+}
